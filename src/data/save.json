@@ -1,0 +1,38 @@
+{
+  "pet": {
+    "name": "Buddy",
+    "hp": 27,
+    "xp": 610,
+    "level": 4,
+    "mood": "SLEEPING",
+    "daysTogther": 0,
+    "feedCount": 76,
+    "playCount": 17,
+    "scanCount": 121,
+    "createdAt": "2026-03-30T09:48:41.600Z",
+    "lastActive": "2026-04-01T07:40:45.773Z"
+  },
+  "git": {
+    "commitsByDay": {
+      "2026-03-30": 4
+    },
+    "streak": 0,
+    "totalCommits": 4,
+    "lastCommit": "2026-03-30",
+    "health": 27,
+    "todayCommits": 0,
+    "weekCommits": 4
+  },
+  "focus": {
+    "totalSessions": 1,
+    "totalMinutes": 15
+  },
+  "achievements": [
+    "level_2",
+    "first_play",
+    "first_feed",
+    "play_10",
+    "level_5",
+    "focus_1"
+  ]
+}

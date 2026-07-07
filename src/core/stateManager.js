@@ -4,6 +4,7 @@
 
 import fs   from 'fs';
 import path from 'path';
+import os   from 'os';
 import bus  from './eventBus.js';
 import log  from '../utils/logger.js';
 import { SAVE_FILE, DEFAULT_PET_STATE } from '../utils/constants.js';
@@ -63,7 +64,7 @@ if (!stateManager) {
 
     load(basePath = null) {
       // ← resolve save path from workspace folder, not process.cwd()
-      SAVE_PATH = path.resolve(basePath ?? process.cwd(), SAVE_FILE);
+      SAVE_PATH = path.resolve(basePath ?? os.homedir(), SAVE_FILE);
 
       try {
         if (fs.existsSync(SAVE_PATH)) {

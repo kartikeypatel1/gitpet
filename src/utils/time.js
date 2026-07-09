@@ -23,7 +23,10 @@ export function startOfDay(date = new Date()) {
  * @returns {string}  e.g. "2024-03-15"
  */
 export function toDateKey(date = new Date()) {
-  return date.toISOString().slice(0, 10);
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
 }
 
 /**
@@ -39,8 +42,8 @@ export function daysAgo(n, from = new Date()) {
 }
 
 /**
- * Generates an array of `HEATMAP_WEEKS * 7` date-keys starting from
- * the most-recent Sunday and going back `weeks` full weeks.
+ * Generates an array of `HEATMAP_WEEKS * 7` date-keys ending on
+ * the Saturday of the current week.
  *
  * The result is ordered oldest → newest so it renders
  * left-to-right in a grid.
@@ -52,17 +55,17 @@ export function heatmapDateRange(weeks = 4) {
   const today = new Date();
   const dayOfWeek = today.getDay(); // 0=Sun … 6=Sat
 
-  // Snap to the most-recent Sunday
-  const endSunday = new Date(today);
-  endSunday.setDate(today.getDate() - dayOfWeek);
-  endSunday.setHours(0, 0, 0, 0);
+  // Snap to the Saturday of the current week
+  const endSaturday = new Date(today);
+  endSaturday.setDate(today.getDate() + (6 - dayOfWeek));
+  endSaturday.setHours(0, 0, 0, 0);
 
   const totalDays = weeks * 7;
   const keys = [];
 
   for (let i = totalDays - 1; i >= 0; i--) {
-    const d = new Date(endSunday);
-    d.setDate(endSunday.getDate() - i);
+    const d = new Date(endSaturday);
+    d.setDate(endSaturday.getDate() - i);
     keys.push(toDateKey(d));
   }
 

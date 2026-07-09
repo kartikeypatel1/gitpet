@@ -71,9 +71,7 @@ export function daysTogether(createdAt) {
  * @returns {string}
  */
 export function commitIntensity(count) {
-  if (count >= 4) return HEATMAP_SYMBOLS.HIGH;
-  if (count >= 2) return HEATMAP_SYMBOLS.MED;
-  if (count >= 1) return HEATMAP_SYMBOLS.LOW;
+  if (count >= 1) return HEATMAP_SYMBOLS.HIGH;
   return HEATMAP_SYMBOLS.NONE;
 }
 
